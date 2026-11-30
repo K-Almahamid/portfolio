@@ -280,11 +280,17 @@
 
         container.appendChild(header);
 
-        appendBody(container, projectId, lang);
-        appendTechBlock(container, projectId, lang);
-        appendHighlights(container, projectId, lang);
+        const intro = document.createElement('div');
+        intro.className = 'project-page__intro';
+        appendBody(intro, projectId, lang);
+        appendTechBlock(intro, projectId, lang);
+        appendHighlights(intro, projectId, lang);
+        appendStoreLinks(intro, routeMeta);
+        if (!intro.querySelector('.project-page__highlights')) {
+            intro.classList.add('project-page__intro--simple');
+        }
+        container.appendChild(intro);
         appendScreenshots(container, projectId, routeMeta, lang);
-        appendStoreLinks(container, routeMeta);
     }
 
     function applyProjectShotCaptions(root, lang) {

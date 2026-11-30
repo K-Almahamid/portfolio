@@ -8,8 +8,8 @@ const translations = {
         nav: { about: 'About', skills: 'Skills', services: 'Services', projects: 'Projects', experience: 'Experience', education: 'Education', tools: 'Tools', contact: 'Contact' },
         common: { name: 'Khaled Almahamid' },
         hero: {
-            subtitle: 'Senior Flutter Developer',
-            intro: 'I build production-ready Android & iOS applications with Flutter — from clean architecture and backend API integration to deployment and release.',
+            subtitle: 'Senior Software Developer',
+            intro: 'I design and build scalable software, from mobile applications and backend services to complete digital platforms.',
             tech: 'Flutter · Dart · BLoC/Cubit · Clean Architecture · REST APIs · PostgreSQL · Firebase',
             highlight1: 'Production Mobile Apps',
             highlight2: 'Backend API Integration',
@@ -20,9 +20,9 @@ const translations = {
         },
         about: {
             title: 'About Me',
-            p1: 'Senior Flutter Developer with 4+ years of professional experience building production Android and iOS applications across ride-hailing, fintech, and e-commerce.',
-            p2: 'Specializes in Clean Architecture, Bloc/Cubit, and reusable, maintainable mobile codebases — with hands-on experience in REST API integration, Firebase, payment systems, and real-time application features.',
-            p3: 'Comfortable owning products end-to-end from architecture and CI/CD through production deployment, with experience extending into backend development (Node.js, Python/FastAPI) and AI-assisted development tools when a project calls for it.'
+            p1: 'Senior Software Developer with 4+ years of professional experience designing and building production software across ride-hailing, fintech, and e-commerce.',
+            p2: 'Specializes in mobile application development, Flutter, software architecture, API design and integration, databases, and reusable, maintainable codebases.',
+            p3: 'Comfortable owning products end-to-end from system design and backend services through CI/CD and production deployment, with hands-on experience in Node.js, Python/FastAPI, Firebase, payments, and real-time features.'
         },
         skills: {
             title: 'Skills',
@@ -232,15 +232,15 @@ const translations = {
         a11y: { skipToMain: 'Skip to main content' },
         footer: {
             copyright: '© 2026 Khaled Almahamid',
-            subtitle: 'Senior Flutter Developer — Amman, Jordan'
+            subtitle: 'Senior Software Developer — Amman, Jordan'
         }
     },
     ar: {
         nav: { about: 'نبذة', skills: 'المهارات', services: 'الخدمات', projects: 'المشاريع', experience: 'الخبرة', education: 'التعليم', tools: 'الأدوات', contact: 'تواصل' },
         common: { name: 'خالد المحاميد' },
         hero: {
-            subtitle: 'مطور Flutter أول',
-            intro: 'أبني تطبيقات أندرويد و iOS جاهزة للإنتاج باستخدام Flutter — من Clean Architecture وتكامل REST APIs حتى الإطلاق والنشر.',
+            subtitle: 'مطور برمجيات أول',
+            intro: 'أصمم وأبني برمجيات قابلة للتوسع، من تطبيقات الجوال والخدمات الخلفية إلى المنصات الرقمية المتكاملة.',
             tech: 'Flutter · Dart · BLoC/Cubit · Clean Architecture · REST APIs · PostgreSQL · Firebase',
             highlight1: 'تطبيقات جوال للإنتاج',
             highlight2: 'تكامل واجهات API الخلفية',
@@ -251,9 +251,9 @@ const translations = {
         },
         about: {
             title: 'نبذة عني',
-            p1: 'مطور Flutter أول بأكثر من 4 سنوات من الخبرة المهنية في بناء تطبيقات أندرويد و iOS إنتاجية في مجالات النقل والتكنولوجيا المالية والتجارة الإلكترونية.',
-            p2: 'متخصص في Clean Architecture و Bloc/Cubit وقواعد كود جوال قابلة لإعادة الاستخدام والصيانة — مع خبرة عملية في تكامل REST API و Firebase وأنظمة الدفع وميزات التطبيقات الفورية.',
-            p3: 'مرتاح في امتلاك المنتجات من الطرف إلى الطرف من البنية وCI/CD حتى النشر الإنتاجي، مع خبرة تمتد إلى تطوير الخلفية (Node.js و Python/FastAPI) وأدوات التطوير المدعومة بالذكاء الاصطناعي عند الحاجة.'
+            p1: 'مطور برمجيات أول بأكثر من 4 سنوات من الخبرة المهنية في تصميم وبناء برمجيات إنتاجية في مجالات النقل والتكنولوجيا المالية والتجارة الإلكترونية.',
+            p2: 'متخصص في تطوير تطبيقات الجوال وFlutter وهندسة البرمجيات وتصميم وتكامل واجهات API وقواعد البيانات وقواعد الكود القابلة لإعادة الاستخدام والصيانة.',
+            p3: 'أمتلك خبرة في بناء المنتجات من تصميم الأنظمة والخدمات الخلفية إلى CI/CD والنشر الإنتاجي، باستخدام Node.js وPython/FastAPI وFirebase وأنظمة الدفع والميزات الفورية.'
         },
         skills: {
             title: 'المهارات',
@@ -463,7 +463,7 @@ const translations = {
         },
         footer: {
             copyright: '© 2026 خالد المحاميد',
-            subtitle: 'مطور Flutter أول — عمان، الأردن'
+            subtitle: 'مطور برمجيات أول — عمان، الأردن'
         }
     }
 };

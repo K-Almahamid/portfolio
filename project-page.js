@@ -6,7 +6,7 @@
 
     const STORAGE_THEME = 'portfolio-theme';
     const STORAGE_LANG = 'portfolio-lang';
-    const DEFAULT_THEME = 'dark';
+    const DEFAULT_THEME = 'light';
     const DEFAULT_LANG = 'en';
 
     let currentLang = localStorage.getItem(STORAGE_LANG) || DEFAULT_LANG;

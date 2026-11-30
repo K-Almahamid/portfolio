@@ -6,9 +6,11 @@
 (function () {
     'use strict';
 
+    document.documentElement.classList.add('js');
+
     const STORAGE_THEME = 'portfolio-theme';
     const STORAGE_LANG = 'portfolio-lang';
-    const DEFAULT_THEME = 'dark';
+    const DEFAULT_THEME = 'light';
     const DEFAULT_LANG = 'en';
 
     const ARABIC_NUMERALS = '٠١٢٣٤٥٦٧٨٩';
@@ -200,59 +202,30 @@
         return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    function initScrollAnimations() {
-        const animatedElements = document.querySelectorAll(
-            '.about-content, .skill-card, .service-card, .project-card, .experience-card, .education-card, .languages-card, .tools-category-card, .contact-panel'
+    function initScrollReveal() {
+        const revealTargets = document.querySelectorAll(
+            '.hero-content, .section-title, .section-lead, .about-layout, .skill-card, .service-card, .project-card, .experience-card, .education-card, .languages-card, .tools-category-card, .contact-panel'
         );
-        const sectionTitles = document.querySelectorAll('.section-title');
 
-        if (prefersReducedMotion()) {
-            animatedElements.forEach((el) => {
-                el.style.opacity = '1';
-                el.style.transform = 'none';
-            });
-            sectionTitles.forEach((el) => el.classList.add('is-visible'));
-            document.querySelectorAll('.section').forEach((section) => section.classList.add('is-visible'));
-            return;
-        }
-
-        if (!('IntersectionObserver' in window)) {
-            animatedElements.forEach((el) => {
-                el.style.opacity = '1';
-                el.style.transform = 'none';
-            });
-            sectionTitles.forEach((el) => el.classList.add('is-visible'));
-            return;
-        }
-
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    sectionObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-        document.querySelectorAll('.section').forEach((section) => sectionObserver.observe(section));
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, index % 3 * 80);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-        animatedElements.forEach((el) => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            observer.observe(el);
+        revealTargets.forEach((element, index) => {
+            element.classList.add('reveal');
+            element.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 70}ms`);
         });
+
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+            revealTargets.forEach((element) => element.classList.add('is-visible'));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries, revealObserver) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+        revealTargets.forEach((element) => observer.observe(element));
     }
 
     function init() {
@@ -309,7 +282,10 @@
 
         updateThemeIcon();
 
-        if ('IntersectionObserver' in window || prefersReducedMotion()) initScrollAnimations();
+        initScrollReveal();
+
+        // The editorial layout is intentionally visible by default. Keep the page usable
+        // when motion APIs are unavailable and avoid injecting inline opacity states.
     }
 
     if (document.readyState === 'loading') {
